@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const UserList = () => {
+const UserListLoading = () => {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -10,7 +10,7 @@ const UserList = () => {
       try {
         const response = await fetch("https://jsonplaceholder.typicode.com/users")
         if (!response.ok) {
-          throw new Error("Error al obtener los datos.")
+          throw new Error("Error al obtener los datos.");
         }
         const data = await response.json()
         setUsers(data)
@@ -21,7 +21,9 @@ const UserList = () => {
       }
     }
 
-    fetchUsers();
+    setTimeout(() => {
+      fetchUsers();
+    }, 500);
   }, [])
 
   if (isLoading) {
@@ -46,4 +48,4 @@ const UserList = () => {
   )
 }
 
-export default UserList;
+export default UserListLoading;
